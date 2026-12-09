@@ -66,21 +66,31 @@ def audit(path, want_animation=False):
             issues.append(("fail", f"第{idx}页只有 {n_shapes} 个形状（疑似空页）"))
 
         for sh in slide.shapes:
-            # 出界
+            # 出界：设计上"出血"很常见（全出血图、装饰块），只有两种情况算硬伤
             try:
                 l, t = sh.left or 0, sh.top or 0
                 w, h = sh.width or 0, sh.height or 0
-                if l < -W * 0.01 or t < -H * 0.01 or l + w > W * 1.01 or t + h > H * 1.01:
-                    issues.append(("fail", f"第{idx}页形状「{sh.name}」超出画布"))
+                # (a) 形状完全落在画布外 → 等于隐形，算问题
+                fully_out = (l >= W or t >= H or l + w <= 0 or t + h <= 0)
+                # (b) 文本框超出画布超过 15% → 文字会被切
+                over_x = max(0, (l + w) - W) / w if w else 0
+                over_y = max(0, (t + h) - H) / h if h else 0
+                is_text = sh.has_text_frame and sh.text_frame.text.strip() != ""
+                if fully_out:
+                    issues.append(("fail", f"第{idx}页形状「{sh.name}」完全在画布外"))
+                elif is_text and (over_x > 0.15 or over_y > 0.15):
+                    issues.append(("warn", f"第{idx}页文本框「{sh.name}」超出画布 {max(over_x, over_y)*100:.0f}%"))
+                # 其他出界（图片/形状出血）视为正常设计，不报
             except Exception:
                 pass
 
-            # 图片清晰度
+            # 图片清晰度：只看占版面较大的图（小 logo/纹理 331px 很正常）
             try:
                 if sh.shape_type == 13:  # PICTURE
                     img = sh.image
-                    if img.size and img.size[0] < 800:
-                        issues.append(("warn", f"第{idx}页图片仅 {img.size[0]}px 宽（可能发糊）"))
+                    area_ratio = ((sh.width or 0) * (sh.height or 0)) / (W * H)
+                    if img.size and img.size[0] < 400 and area_ratio > 0.15:
+                        issues.append(("warn", f"第{idx}页大图仅 {img.size[0]}px 宽（占版面 {area_ratio*100:.0f}%，可能发糊）"))
             except Exception:
                 pass
 
@@ -108,24 +118,25 @@ def audit(path, want_animation=False):
                 lines = max(1, math.ceil(len(para.text or "") / cpl))
                 need_pt += lines * line_size * 1.3
             box_pt = emu_to_pt(sh.height)
-            if box_pt > 0 and need_pt > box_pt * 1.25:
+            # 短文本（数字大字、标签）常用紧凑框，估算不可靠 → 只对长文本判定
+            if box_pt > 0 and len(text) >= 12 and need_pt > box_pt * 3.0:
                 issues.append(("warn", f"第{idx}页文本「{text[:12]}…」估算超出框高 {need_pt/box_pt:.1f}×"))
 
-        if chars > 240:
-            issues.append(("warn", f"第{idx}页文字 {chars} 字（建议 ≤240）"))
+        if chars > 320:
+            issues.append(("warn", f"第{idx}页文字 {chars} 字（建议 ≤320）"))
 
         pages.append({"page": idx, "shapes": n_shapes, "chars": chars,
                       "animation": has_timing, "transition": has_transition})
 
-    # 全局
-    if len(sizes) > 6:
-        issues.append(("warn", f"字号层级混乱：{len(sizes)} 种字号 {sorted(sizes)}"))
-    if sizes and min(sizes) < 12:
-        issues.append(("warn", f"存在 {min(sizes)}pt 的字（建议 ≥12pt）"))
-    if len(fonts) > 3:
-        issues.append(("warn", f"字体太多：{list(fonts)}"))
-    if len(colors) > 8:
-        issues.append(("warn", f"颜色太多：{len(colors)} 种（建议 ≤8）"))
+    # 全局阈值：按真实设计稿标定（2026-12-09 用 3 份实际答辩稿校准）
+    if len(sizes) > 8:
+        issues.append(("warn", f"字号层级偏多：{len(sizes)} 种"))
+    if sizes and min(sizes) < 10:
+        issues.append(("warn", f"存在 {min(sizes)}pt 的字（建议 ≥10pt）"))
+    if len(fonts) > 6:
+        issues.append(("warn", f"字体偏多：{len(fonts)} 种 {list(fonts)[:4]}…"))
+    if len(colors) > 12:
+        issues.append(("warn", f"颜色偏多：{len(colors)} 种"))
 
     n_anim = sum(1 for p in pages if p["animation"])
     n_trans = sum(1 for p in pages if p["transition"])
@@ -136,10 +147,11 @@ def audit(path, want_animation=False):
 
     fails = [i for i in issues if i[0] == "fail"]
     warns = [i for i in issues if i[0] == "warn"]
-    score = max(0, 100 - 15 * len(fails) - 5 * len(warns))
+    # 打分：fail 重扣、warn 轻扣；warn 再多也不把分数打到 0（真实设计稿常有多项 warn）
+    score = max(0, 100 - 20 * len(fails) - 3 * len(warns))
 
     # 缺陷分类：结构级 / 动效级 / 视觉级
-    struct_fails = [m for l, m in issues if l == "fail" and ("超出画布" in m or "空页" in m)]
+    struct_fails = [m for l, m in issues if l == "fail" and ("完全在画布外" in m or "空页" in m)]
     anim_missing = want_animation and n_anim == 0
     visual_warns = [m for l, m in issues if l == "warn"]
 
@@ -148,7 +160,7 @@ def audit(path, want_animation=False):
         level, action = 3, "结构级重做：换骨架/换技能（ppt-master Generate 或 Beautify）"
     elif anim_missing:
         level, action = 1, "动效级：ppt-effects 注入转场/动画，或 ppt-master 的 --animation"
-    elif len(visual_warns) >= 6:
+    elif len(visual_warns) >= 10:
         level, action = 2, "视觉级重排：ppt-master Beautify（换主题/版式）"
     elif visual_warns:
         level, action = 0, "微调：按 warn 逐条修（字号/配色/文字量/溢出）"
