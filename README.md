@@ -1,4 +1,4 @@
-# ppt-skill-pack
+﻿# ppt-skill-pack
 
 > 一套「AI 自动选技能、自动串链、自动验收」的 PPT 技能包。
 > **本仓库不含任何第三方代码**：只提供安装配方 + 自研的编排器，安装时从原作者仓库实时拉取。
@@ -24,8 +24,8 @@
 | `gorden-ppt-skill` | 中文模板库（22 套，只换文字） | 自定义（见上游） | [GordenSun/GordenPPTSkill](https://github.com/GordenSun/GordenPPTSkill) |
 | `guizang-ppt-skill` | 网页演示（杂志风 / 瑞士风） | **AGPL-3.0** | [op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) |
 | `html-ppt` | 网页演示（模板最多） | MIT | [lewislulu/html-ppt-skill](https://github.com/lewislulu/html-ppt-skill) |
-| `ppt-speech-writer` | 给已有 pptx 写演讲备注 | 未确认 | 手工安装 |
-| `cn-defence-script` | 答辩/汇报逐字稿 | 未确认 | 手工安装 |
+| `ppt-speech-writer` | 给已有 pptx 写演讲备注（渲染+OCR+视觉盘点后逐页写） | 未声明（上游无 LICENSE） | [AI272/speaker](https://github.com/AI272/speaker) |
+| `cn-defence-script` | 答辩/汇报逐字稿（提词器写法） | MIT | **本仓库 `skills-local/`（原创）** |
 
 ## 安装
 
@@ -39,10 +39,10 @@ cd ppt-skill-pack
 powershell -File pack.ps1 -Action install
 ```
 
-已存在则跳过；全部重装加 `-Force`；只装某几个用 `-Only`：
+已存在则跳过；全部重装加 `-Force`；只装某几个用 `-Only`（**多个值用逗号**）：
 
 ```powershell
-powershell -File pack.ps1 -Action install -Only ppt-master ppt-effects
+powershell -File pack.ps1 -Action install -Only ppt-master,ppt-effects
 ```
 
 ### macOS / Linux
@@ -94,4 +94,6 @@ python3 router/scripts/ppt_audit.py "某.pptx" --want-animation
 
 - `ppt-effects` 上游 `SKILL.md` 缺 YAML frontmatter，装完需补一段（见 `patches/`），否则技能列表里看不到它。
 - `cli-anything-wps` 默认用 WPS 的 COM ProgID；想在 PowerPoint 上跑，见 `patches/` 里的改法。
-- `ppt-speech-writer` / `cn-defence-script` 上游未确认，安装脚本会跳过，需要手工拷贝。
+- `ppt-speech-writer` 上游（`AI272/speaker`）**没有 LICENSE 文件**：本仓库不收录其代码，只指向上游安装；
+  商用或再分发前请先联系作者。
+- `cn-defence-script` 全平台未找到上游，判定为原创，直接随仓库分发（MIT）。

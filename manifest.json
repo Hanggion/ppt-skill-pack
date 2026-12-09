@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "ppt-skill-pack",
-  "description": "PPT 技能包：只分发安装配方与自研编排器，不包含第三方代码本体",
+  "description": "PPT 技能包：只分发安装配方与自研技能，不包含第三方代码本体",
   "defaultTarget": "~/.dsh/skills",
   "skills": [
     {
@@ -75,19 +75,15 @@
     },
     {
       "name": "ppt-speech-writer",
-      "repo": null,
+      "repo": "AI272/speaker",
+      "branch": "main",
+      "subpath": "ppt-speech-writer",
+      "license": "未声明（上游仓库无 LICENSE 文件）",
       "role": "后置增强",
-      "what": "读真实 pptx → 逐页写演讲备注并写回 notes",
-      "install": "manual",
-      "note": "上游仓库未确认（GitHub 无同名仓库），无法自动安装；可用 -Manual 提示手工拷贝"
-    },
-    {
-      "name": "cn-defence-script",
-      "repo": null,
-      "role": "讲稿",
-      "what": "中文答辩/汇报逐字稿",
-      "install": "manual",
-      "note": "上游仓库未确认，无法自动安装"
+      "what": "读真实 pptx：抽取文字/OOXML/渲染/OCR/视觉盘点 → 逐页写演讲备注并写回 notes",
+      "needs": ["python3", "python-pptx", "PyMuPDF(可选,渲染)", "LibreOffice(可选,渲染)"],
+      "size_hint": "~0.1 MB",
+      "verified": "2026-12-09 与本地安装逐字节一致（SKILL.md 21734 bytes，sha256 相同）"
     }
   ],
   "bundled": [
@@ -97,6 +93,14 @@
       "license": "MIT",
       "role": "编排器（本仓库原创）",
       "what": "选路 + 串链 + 质量闸门（ppt_audit.py 量化打分 + L0-L4 自动升级）"
+    },
+    {
+      "name": "cn-defence-script",
+      "path": "skills-local/cn-defence-script",
+      "license": "MIT",
+      "role": "讲稿（本仓库原创）",
+      "what": "中文答辩/汇报逐字稿：提词器写法，含范文拆解与反例对照",
+      "note": "全平台未找到上游（GitHub 代码/仓库搜索、skills.sh 均无），判定为本地原创，随仓库分发"
     }
   ]
 }

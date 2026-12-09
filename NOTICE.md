@@ -32,13 +32,17 @@ NOTICE — 第三方来源与许可
    - 上游：https://github.com/lewislulu/html-ppt-skill
    - 许可：MIT
 
-7. ppt-speech-writer / cn-defence-script
-   - 上游：未确认（GitHub 无同名仓库）
-   - 处理：安装脚本跳过，需手工拷贝；本仓库不收录其内容
+7. ppt-speech-writer
+   - 上游：https://github.com/AI272/speaker（技能位于仓库根目录 `ppt-speech-writer/`）
+   - 许可：**未声明**（该仓库没有 LICENSE 文件）
+   - 备注：本仓库不收录其代码，安装时从上游获取。未声明许可意味着默认保留所有权利，
+     再分发或商用前请先联系作者
+   - 核对：2026-12-09 与本地安装逐字节一致（SKILL.md 21734 bytes，SHA-256 相同）
 
-本仓库原创部分
----------------
+本仓库原创技能（随仓库分发，MIT）
+--------------------------------
 - `router/`（ppt-router 编排技能 + ppt_audit.py 质量闸门）
+- `skills-local/cn-defence-script/`（中文答辩逐字稿；全平台未找到上游，判定为原创）
 - `pack.ps1` / `pack.sh` / `manifest.json` / 文档
 
 许可：MIT，见 LICENSE。

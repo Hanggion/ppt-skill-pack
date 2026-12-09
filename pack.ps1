@@ -63,12 +63,16 @@ if ($Action -eq 'check') {
 # ── install / update ──────────────────────────────────
 New-Item -ItemType Directory -Force -Path $Target, $backupRoot | Out-Null
 
-# 1) 先装自带的 router
-$dstRouter = Join-Path $Target 'ppt-router'
-if (-not (Test-Path $dstRouter) -or $Force) {
-  if (Test-Path $dstRouter) { Move-Item $dstRouter (Join-Path $backupRoot "ppt-router-$(Get-Date -f yyyyMMdd_HHmmss)") }
-  Copy-Item (Join-Path $root 'router') $dstRouter -Recurse
-  "✔ ppt-router（自带）→ $dstRouter"
+# 1) 先装自带的（原创）：ppt-router、cn-defence-script 等
+foreach ($b in $mani.bundled) {
+  if ($Only.Count -and $Only -notcontains $b.name) { continue }
+  $dstB = Join-Path $Target $b.name
+  if ((Test-Path $dstB) -and -not $Force) { "· 跳过 $($b.name)（自带，已存在）"; continue }
+  if (Test-Path $dstB) { Move-Item $dstB (Join-Path $backupRoot "$($b.name)-$(Get-Date -f yyyyMMdd_HHmmss)") }
+  $srcB = Join-Path $root $b.path
+  if (-not (Test-Path $srcB)) { "  ✘ 自带路径缺失：$($b.path)"; continue }
+  Copy-Item $srcB $dstB -Recurse
+  "✔ $($b.name)（自带）→ $dstB"
 }
 
 # 2) 再装清单里的
@@ -132,3 +136,13 @@ foreach ($s in $mani.skills) {
 }
 
 "`n完成。技能目录：$Target"
+
+# 提醒：-Only 里写了清单外的名字（常见原因：用空格分隔了多个值）
+if ($Only.Count) {
+  $known = @($mani.skills.name) + @($mani.bundled.name)
+  $missing = $Only | Where-Object { $known -notcontains $_ }
+  if ($missing) {
+    "⚠ 以下名字不在清单里：$($missing -join ', ')"
+    "-File 模式下多个值要用逗号：-Only ppt-router,ppt-master"
+  }
+}

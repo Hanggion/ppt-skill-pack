@@ -58,12 +58,20 @@ for s in m['skills']:
   exit 0
 fi
 
-# 装 router
-if [[ ! -d "$TARGET/ppt-router" || $FORCE -eq 1 ]]; then
-  rm -rf "$TARGET/ppt-router"
-  cp -R "$ROOT/router" "$TARGET/ppt-router"
-  echo "✔ ppt-router（自带）→ $TARGET/ppt-router"
-fi
+# 装自带的（原创）
+BUNDLED=$(py "
+import json
+m=json.load(open('$MANI'))
+for b in m.get('bundled',[]): print('\t'.join([b['name'], b['path']]))
+")
+while IFS=$'\t' read -r bname bpath; do
+  [[ -z "$bname" ]] && continue
+  if [[ ${#ONLY[@]} -gt 0 ]] && [[ ! " ${ONLY[*]} " =~ " $bname " ]]; then continue; fi
+  if [[ -d "$TARGET/$bname" && $FORCE -eq 0 ]]; then echo "· 跳过 $bname（自带，已存在）"; continue; fi
+  rm -rf "$TARGET/$bname"
+  cp -R "$ROOT/$bpath" "$TARGET/$bname"
+  echo "✔ $bname（自带）→ $TARGET/$bname"
+done <<< "$BUNDLED"
 
 # 装清单
 ENTRIES=$(py "
