@@ -1,6 +1,6 @@
----
+﻿---
 name: ppt-router
-description: PPT/演示任务的统一入口与编排器。当用户要做 PPT、答辩、汇报、美化旧稿、图片转 PPT、给 PPT 加讲稿/备注/旁白、或问"该用哪个 PPT 技能"时先加载本技能：它负责在 ppt-master / cli-anything-wps / gorden-ppt-skill / ppt-effects / guizang-ppt-skill / html-ppt / ppt-speech-writer / cn-defence-script 之间选路，并规定多技能的串联顺序与交接物。
+description: PPT/演示任务的统一入口与编排器。当用户要做 PPT、答辩、汇报、美化旧稿、图片转 PPT、给 PPT 加讲稿/备注/旁白、或问"该用哪个 PPT 技能"时先加载本技能：它负责在 ppt-master / cli-anything-wps / gorden-ppt-skill / ppt-effects / guizang-ppt-skill / html-ppt / ppt-speech-writer 之间选路，并规定多技能的串联顺序与交接物。
 ---
 
 # PPT 任务路由与编排
@@ -21,7 +21,7 @@ description: PPT/演示任务的统一入口与编排器。当用户要做 PPT�
 | `ppt-effects` | 22 个 **morph/转场/片头**配方，注入现有 pptx | 版式固定；不是"从零做" | `.pptx` |
 | `guizang-ppt-skill` / `html-ppt` / `slides` / `ljg-present` | 网页演示（HTML），视觉冲击强，可投屏/分享 | **不是 .pptx**，不能进 pptx 链 | `.html` |
 | `ppt-speech-writer` | 读真实 .pptx → 逐页写**演讲备注**并写回 notes | 不做片 | `.pptx`（加备注）+ 讲稿 |
-| `cn-defence-script` | 答辩/汇报**逐字稿**（口头稿） | 不做片 | `.md/.docx` |
+| `cn-defence-script`（**本包未附带**，本地有装则用） | 答辩/汇报**逐字稿**（口头稿） | 不做片 | `.md/.docx` |
 
 ## 二、四问定主链（按顺序问自己，不要问用户超过两个问题）
 
@@ -39,7 +39,7 @@ description: PPT/演示任务的统一入口与编排器。当用户要做 PPT�
 
 | 场景 | 链 |
 | --- | --- |
-| 答辩/汇报，从零 | `ppt-master` 产片 → `ppt-speech-writer` 写备注 → `cn-defence-script` 出逐字稿 |
+| 答辩/汇报，从零 | `ppt-master` 产片 → `ppt-speech-writer` 写备注（如需逐字稿且本机有 `cn-defence-script`，再追加一环） |
 | 数据汇报 | `cli-anything-wps`（数据+图表+pptx/pdf） → 需要更精致时 `ppt-master`（Beautify） → 重导 PDF |
 | 旧稿翻新 | `ppt-master`（Beautify）→ `ppt-speech-writer` 补备注 |
 | 图片/截图成片 | `ppt-master`（Image→PPTX）→ 需要时 `ppt-effects` 加片头 |

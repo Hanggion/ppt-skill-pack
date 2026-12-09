@@ -63,7 +63,7 @@ if ($Action -eq 'check') {
 # ── install / update ──────────────────────────────────
 New-Item -ItemType Directory -Force -Path $Target, $backupRoot | Out-Null
 
-# 1) 先装自带的（原创）：ppt-router、cn-defence-script 等
+# 1) 先装自带的（原创）：遍历 manifest.bundled
 foreach ($b in $mani.bundled) {
   if ($Only.Count -and $Only -notcontains $b.name) { continue }
   $dstB = Join-Path $Target $b.name

@@ -25,7 +25,6 @@
 | `guizang-ppt-skill` | 网页演示（杂志风 / 瑞士风） | **AGPL-3.0** | [op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) |
 | `html-ppt` | 网页演示（模板最多） | MIT | [lewislulu/html-ppt-skill](https://github.com/lewislulu/html-ppt-skill) |
 | `ppt-speech-writer` | 给已有 pptx 写演讲备注（渲染+OCR+视觉盘点后逐页写） | 未声明（上游无 LICENSE） | [AI272/speaker](https://github.com/AI272/speaker) |
-| `cn-defence-script` | 答辩/汇报逐字稿（提词器写法） | MIT | **本仓库 `skills-local/`（原创）** |
 
 ## 安装
 
@@ -96,4 +95,3 @@ python3 router/scripts/ppt_audit.py "某.pptx" --want-animation
 - `cli-anything-wps` 默认用 WPS 的 COM ProgID；想在 PowerPoint 上跑，见 `patches/` 里的改法。
 - `ppt-speech-writer` 上游（`AI272/speaker`）**没有 LICENSE 文件**：本仓库不收录其代码，只指向上游安装；
   商用或再分发前请先联系作者。
-- `cn-defence-script` 全平台未找到上游，判定为原创，直接随仓库分发（MIT）。

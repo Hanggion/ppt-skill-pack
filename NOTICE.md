@@ -1,4 +1,4 @@
-NOTICE — 第三方来源与许可
+﻿NOTICE — 第三方来源与许可
 =========================
 
 本仓库（ppt-skill-pack）**不包含**下列项目的源代码。安装脚本（pack.ps1 / pack.sh）
@@ -42,7 +42,6 @@ NOTICE — 第三方来源与许可
 本仓库原创技能（随仓库分发，MIT）
 --------------------------------
 - `router/`（ppt-router 编排技能 + ppt_audit.py 质量闸门）
-- `skills-local/cn-defence-script/`（中文答辩逐字稿；全平台未找到上游，判定为原创）
 - `pack.ps1` / `pack.sh` / `manifest.json` / 文档
 
 许可：MIT，见 LICENSE。
