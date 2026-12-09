@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "name": "ppt-skill-pack",
+  "description": "PPT 技能包：只分发安装配方与自研编排器，不包含第三方代码本体",
+  "defaultTarget": "~/.dsh/skills",
+  "skills": [
+    {
+      "name": "ppt-master",
+      "repo": "hugohe3/ppt-master",
+      "branch": "main",
+      "subpath": "skills/ppt-master",
+      "license": "MIT",
+      "role": "产片器（核心）",
+      "what": "原生可编辑 pptx：SVG→DrawingML、内置动画、美化旧稿、图片还原、旁白",
+      "needs": ["python3", "python-pptx", "skia-pathops", "uharfbuzz", "PyYAML", "Pillow", "numpy", "openpyxl", "mammoth", "markdownify", "edge-tts"],
+      "size_hint": "~38 MB"
+    },
+    {
+      "name": "ppt-effects",
+      "repo": "HY-hue113/ppt-effects",
+      "branch": "main",
+      "subpath": "",
+      "license": "MIT",
+      "role": "动效层",
+      "what": "22 个 PowerPoint 原生动效/转场配方（morph、轮播、扫光、摄像机转场…）",
+      "needs": ["python3", "python-pptx"],
+      "size_hint": "~59 MB",
+      "post_install": "上游 SKILL.md 缺 YAML frontmatter，装完需补 name/description 才能被识别（见 patches/ppt-effects-frontmatter.md）"
+    },
+    {
+      "name": "cli-anything-wps",
+      "repo": "yb2460/harness-anything",
+      "branch": "master",
+      "subpath": "",
+      "license": "MIT",
+      "role": "产片器（数据+PDF）",
+      "what": "COM 驱动 PowerPoint/WPS，JSON 数据驱动，pptx 与 PDF 同出",
+      "needs": ["python3", "pywin32", "click", "prompt-toolkit"],
+      "size_hint": "~15 MB",
+      "post_install": "需 pip install -e 安装命令行；默认用 WPS ProgID，改 PowerPoint 见 patches/cli-anything-wps-powerpoint-backend.md"
+    },
+    {
+      "name": "gorden-ppt-skill",
+      "repo": "GordenSun/GordenPPTSkill",
+      "branch": "main",
+      "subpath": "",
+      "license": "NOASSERTION（自定义许可，见上游 LICENSE）",
+      "role": "模板库",
+      "what": "22 套中文模板，只换文字不破版式，自带出框检测",
+      "needs": ["python3", "python-pptx"],
+      "size_hint": "待测"
+    },
+    {
+      "name": "guizang-ppt-skill",
+      "repo": "op7418/guizang-ppt-skill",
+      "branch": "main",
+      "subpath": "",
+      "license": "AGPL-3.0",
+      "role": "网页演示",
+      "what": "横向翻页网页 PPT（杂志风 / 瑞士国际主义）",
+      "needs": ["任意浏览器"],
+      "size_hint": "待测",
+      "license_note": "AGPL-3.0：本仓库不包含其代码，仅指向上游安装"
+    },
+    {
+      "name": "html-ppt",
+      "repo": "lewislulu/html-ppt-skill",
+      "branch": "main",
+      "subpath": "",
+      "license": "MIT",
+      "role": "网页演示",
+      "what": "HTML PPT Studio：模板驱动的静态 HTML 演示",
+      "needs": ["任意浏览器"],
+      "size_hint": "待测"
+    },
+    {
+      "name": "ppt-speech-writer",
+      "repo": null,
+      "role": "后置增强",
+      "what": "读真实 pptx → 逐页写演讲备注并写回 notes",
+      "install": "manual",
+      "note": "上游仓库未确认（GitHub 无同名仓库），无法自动安装；可用 -Manual 提示手工拷贝"
+    },
+    {
+      "name": "cn-defence-script",
+      "repo": null,
+      "role": "讲稿",
+      "what": "中文答辩/汇报逐字稿",
+      "install": "manual",
+      "note": "上游仓库未确认，无法自动安装"
+    }
+  ],
+  "bundled": [
+    {
+      "name": "ppt-router",
+      "path": "router",
+      "license": "MIT",
+      "role": "编排器（本仓库原创）",
+      "what": "选路 + 串链 + 质量闸门（ppt_audit.py 量化打分 + L0-L4 自动升级）"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# 安装/更新产物
+.pack-state.json
+.backup/
+
+# Python
+__pycache__/
+*.pyc
+
+# 临时
+*.tar.gz
+*.tmp
+.DS_Store
+Thumbs.db
