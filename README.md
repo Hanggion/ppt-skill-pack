@@ -29,6 +29,8 @@
 
 ## 安装
 
+安装器自身需要三样东西（与技能无关）：**git**、**curl**、**python3**（解压 tar.gz 用）。
+
 ### Windows
 
 ```powershell
