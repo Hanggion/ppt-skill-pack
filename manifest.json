@@ -93,14 +93,6 @@
       "license": "MIT",
       "role": "编排器（本仓库原创）",
       "what": "选路 + 串链 + 质量闸门（ppt_audit.py 量化打分 + L0-L4 自动升级）"
-    },
-    {
-      "name": "cn-defence-script",
-      "path": "skills-local/cn-defence-script",
-      "license": "MIT",
-      "role": "讲稿（本仓库原创）",
-      "what": "中文答辩/汇报逐字稿：提词器写法，含范文拆解与反例对照",
-      "note": "全平台未找到上游（GitHub 代码/仓库搜索、skills.sh 均无），判定为本地原创，随仓库分发"
     }
   ]
 }
